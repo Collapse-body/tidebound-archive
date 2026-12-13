@@ -56,7 +56,7 @@ function newRun(seed) {
     ],
     map: buildMap(), nodeId: null, roomsCleared: 0,
   };
-  battle = null; selected = null;
+  battle = null; selected = null; busy = false;
   updateTopbar();
 }
 
@@ -291,7 +291,8 @@ function renderBattle() {
   arena.innerHTML = html;
   arena.querySelectorAll("[data-enemy]").forEach((el) => {
     el.addEventListener("click", () => {
-      if (selected !== null) playCard(selected, Number(el.dataset.enemy));
+      const i = Number(el.dataset.enemy);
+      if (selected !== null && !battle.enemies[i].dead) playCard(selected, i);
     });
   });
 
